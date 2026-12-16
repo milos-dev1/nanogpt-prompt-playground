@@ -59,3 +59,30 @@ class ComparisonResponse(BaseModel):
     model: str
     first: PromptResponse
     second: PromptResponse
+
+
+class EvaluationCase(BaseModel):
+    question: str = Field(min_length=1, max_length=2000)
+    expected_keywords: list[str] = Field(min_length=1, max_length=10)
+
+
+class EvaluationRequest(BaseModel):
+    system_prompt: str = Field(default="You are a helpful assistant.", max_length=8000)
+    temperature: float = Field(default=0.2, ge=0, le=2)
+    max_tokens: int = Field(default=300, ge=1, le=2000)
+    model: str | None = None
+    cases: list[EvaluationCase] = Field(min_length=1, max_length=10)
+
+
+class EvaluationResult(BaseModel):
+    question: str
+    answer: str
+    matched_keywords: list[str]
+    missing_keywords: list[str]
+    score: float
+
+
+class EvaluationResponse(BaseModel):
+    model: str
+    results: list[EvaluationResult]
+    average_score: float
