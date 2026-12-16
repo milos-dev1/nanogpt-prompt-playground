@@ -8,15 +8,20 @@ The project uses **NanoGPT** as its model provider. It is designed for education
 
 - System and user messages
 - Prompt structure and reusable templates
-- Temperature and output length
 - Zero-shot, one-shot, and few-shot prompting
-- Asking for structured JSON output
-- Comparing prompt variations
-- Basic prompt evaluation
+- Temperature and output length
+- Comparing two prompt versions with the same model settings
+- Basic repeatable prompt evaluation using keyword coverage
+- Why a simple score is not the same as factual correctness
 
-## Planned application
+## Features
 
-A simple web playground will let you edit a system prompt and user prompt, choose model settings, run the model, and compare outputs.
+1. **Prompt playground:** edit system/user messages and generation settings.
+2. **Prompt examples:** choose zero-shot, one-shot, or few-shot and see examples inserted as user/assistant message pairs.
+3. **Side-by-side comparison:** run two system prompts against the same question and settings.
+4. **Evaluation exercise:** run three repeatable questions and inspect expected-keyword coverage.
+
+The evaluation score is intentionally simple and transparent. It checks whether expected words appear in the response. It does not measure truth, reasoning, or overall answer quality; review the answers yourself.
 
 ## Technology
 
@@ -48,6 +53,20 @@ uvicorn app.main:app --reload
 ```
 
 Open http://localhost:8000.
+
+Run tests:
+
+```bash
+pytest -q
+```
+
+## API endpoints
+
+- `GET /` — web interface
+- `GET /health` — health check
+- `POST /api/complete` — one prompt completion, with optional examples
+- `POST /api/compare` — compare two prompt versions
+- `POST /api/evaluate` — run a small keyword-coverage evaluation set
 
 ## Learning-first design
 
