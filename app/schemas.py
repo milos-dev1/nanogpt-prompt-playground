@@ -1,6 +1,11 @@
-"""Request and response models for the playground API."""
+"""Request and response models for the learning playground."""
 
 from pydantic import BaseModel, Field, field_validator
+
+
+class ExamplePair(BaseModel):
+    input: str = Field(min_length=1, max_length=2000)
+    output: str = Field(min_length=1, max_length=2000)
 
 
 class PromptRequest(BaseModel):
@@ -9,6 +14,7 @@ class PromptRequest(BaseModel):
     temperature: float = Field(default=0.7, ge=0, le=2)
     max_tokens: int = Field(default=500, ge=1, le=4000)
     model: str | None = None
+    examples: list[ExamplePair] = Field(default_factory=list, max_length=5)
 
     @field_validator("user_prompt")
     @classmethod
@@ -23,3 +29,33 @@ class PromptResponse(BaseModel):
     answer: str
     prompt_tokens: int | None = None
     completion_tokens: int | None = None
+
+
+class ComparisonRequest(BaseModel):
+    system_prompt: str = Field(default="You are a helpful assistant.", max_length=8000)
+    user_prompt: str = Field(min_length=1, max_length=12000)
+    alternative_system_prompt: str = Field(default="You are a concise assistant.", max_length=8000)
+    alternative_user_prompt: str | None = Field(default=None, max_length=12000)
+    temperature: float = Field(default=0.7, ge=0, le=2)
+    max_tokens: int = Field(default=500, ge=1, le=4000)
+    model: str | None = None
+
+    @field_validator("user_prompt")
+    @classmethod
+    def prompt_must_contain_text(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("User prompt cannot be blank.")
+        return value
+
+    @field_validator("alternative_user_prompt")
+    @classmethod
+    def alternative_prompt_must_contain_text(cls, value: str | None) -> str | None:
+        if value is not None and not value.strip():
+            raise ValueError("Alternative prompt cannot be blank.")
+        return value
+
+
+class ComparisonResponse(BaseModel):
+    model: str
+    first: PromptResponse
+    second: PromptResponse
