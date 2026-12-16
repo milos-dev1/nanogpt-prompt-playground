@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NanoGPT Prompt Playground</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="page">
+    <header>
+      <p class="eyebrow">LEARN BY EXPERIMENTING</p>
+      <h1>NanoGPT Prompt Playground</h1>
+      <p class="intro">Change one prompt or setting at a time and observe how the model responds.</p>
+    </header>
+    <section class="panel">
+      <label for="system">System prompt <span>Defines the assistant's role and behavior</span></label>
+      <textarea id="system" rows="4">You are a helpful assistant. Explain ideas clearly for a beginner.</textarea>
+      <label for="prompt">User prompt <span>The task or question you want answered</span></label>
+      <textarea id="prompt" rows="5" placeholder="Example: Explain machine learning using a simple everyday example."></textarea>
+      <div class="settings">
+        <div>
+          <label for="temperature">Temperature: <strong id="temperature-value">0.7</strong></label>
+          <input id="temperature" type="range" min="0" max="2" step="0.1" value="0.7">
+          <small>Lower values are usually more predictable; higher values allow more variation.</small>
+        </div>
+        <div>
+          <label for="max-tokens">Maximum output tokens</label>
+          <input id="max-tokens" type="number" min="1" max="4000" value="500">
+          <small>A limit on the length of the generated response.</small>
+        </div>
+      </div>
+      <button id="run">Run prompt</button>
+      <p id="status" role="status"></p>
+    </section>
+    <section class="panel result-panel">
+      <h2>Model response</h2>
+      <pre id="answer">Your model response will appear here.</pre>
+      <p id="usage" class="muted"></p>
+    </section>
+    <footer>Educational demo · Requests are sent to NanoGPT using your server-side API key.</footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
