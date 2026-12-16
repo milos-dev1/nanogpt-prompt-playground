@@ -83,8 +83,8 @@ Commits:
 - [dfcfe19](https://github.com/milos-dev1/nanogpt-prompt-playground/commit/dfcfe194e940107cb56ba717a2e89771194a7db8)
 - [0a42ae4](https://github.com/milos-dev1/nanogpt-prompt-playground/commit/0a42ae48933e9c0dd69aca2aeb17524397163547)
 - [c708b1b](https://github.com/milos-dev1/nanogpt-prompt-playground/commit/c708b1b3aa6fbb378a828c1db971c739438a1163)
-- [schema tests](https://github.com/milos-dev1/nanogpt-prompt-playground/commit/REPLACE_SCHEMA_COMMIT)
-- [API tests](https://github.com/milos-dev1/nanogpt-prompt-playground/commit/REPLACE_API_COMMIT)
+- [schema tests](https://github.com/milos-dev1/nanogpt-prompt-playground/commit/9bdeb38)
+- [API tests](https://github.com/milos-dev1/nanogpt-prompt-playground/commit/09043a6)
 
 Tests cover prompt construction, input validation, the health route, and page delivery. They do not require a live NanoGPT API key.
 
