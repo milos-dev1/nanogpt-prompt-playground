@@ -53,7 +53,7 @@ Open http://localhost:8000.
 
 We intentionally avoid databases, background workers, vector stores, and complex deployment infrastructure. The goal is to understand prompts and model behavior, not to build a production platform.
 
-See [Chapter 1: Concepts](docs/chapter-1-concepts.md) and [Chapter 2: Build it step by step](docs/chapter-2-build-guide.md).
+Read the textbook: [Chapter 1 — Concepts](docs/chapter-1-concepts.md) and [Chapter 2 — Build it step by step, with GitHub commits](docs/chapter-2-build-guide.md).
 
 ## Safety
 
