@@ -3,21 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NanoGPT Prompt Playground</title>
+  <title>NanoGPT Prompt Engineering Playground</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
   <main class="page">
     <header>
       <p class="eyebrow">LEARN BY EXPERIMENTING</p>
-      <h1>NanoGPT Prompt Playground</h1>
-      <p class="intro">Change one prompt or setting at a time and observe how the model responds.</p>
+      <h1>NanoGPT Prompt Engineering Playground</h1>
+      <p class="intro">Change one prompt or setting at a time. Compare results and learn what makes instructions effective.</p>
     </header>
+
     <section class="panel">
+      <h2>1. Build a prompt</h2>
+      <label for="template">Prompting technique</label>
+      <select id="template">
+        <option value="zero">Zero-shot — no examples</option>
+        <option value="one">One-shot — one example</option>
+        <option value="few">Few-shot — two examples</option>
+      </select>
+      <p class="hint" id="template-help">Give the model instructions and a task, but no examples.</p>
+      <div id="examples" class="example-box" hidden>
+        <label for="example-input-1">Example 1 input</label>
+        <textarea id="example-input-1" rows="2">I love this product.</textarea>
+        <label for="example-output-1">Example 1 expected output</label>
+        <textarea id="example-output-1" rows="2">positive</textarea>
+        <div id="second-example" hidden>
+          <label for="example-input-2">Example 2 input</label>
+          <textarea id="example-input-2" rows="2">This was a terrible experience.</textarea>
+          <label for="example-output-2">Example 2 expected output</label>
+          <textarea id="example-output-2" rows="2">negative</textarea>
+        </div>
+      </div>
       <label for="system">System prompt <span>Defines the assistant's role and behavior</span></label>
-      <textarea id="system" rows="4">You are a helpful assistant. Explain ideas clearly for a beginner.</textarea>
+      <textarea id="system" rows="3">You are a helpful assistant. Explain ideas clearly for a beginner.</textarea>
       <label for="prompt">User prompt <span>The task or question you want answered</span></label>
-      <textarea id="prompt" rows="5" placeholder="Example: Explain machine learning using a simple everyday example."></textarea>
+      <textarea id="prompt" rows="4" placeholder="Example: Explain machine learning using a simple everyday example."></textarea>
       <div class="settings">
         <div>
           <label for="temperature">Temperature: <strong id="temperature-value">0.7</strong></label>
@@ -32,13 +53,36 @@
       </div>
       <button id="run">Run prompt</button>
       <p id="status" role="status"></p>
+      <div class="result-panel">
+        <h3>Model response</h3>
+        <pre id="answer">Your model response will appear here.</pre>
+        <p id="usage" class="muted"></p>
+      </div>
     </section>
-    <section class="panel result-panel">
-      <h2>Model response</h2>
-      <pre id="answer">Your model response will appear here.</pre>
-      <p id="usage" class="muted"></p>
+
+    <section class="panel">
+      <h2>2. Compare two prompts</h2>
+      <p class="hint">Both versions use the same model, question, temperature, and output limit. Only the system prompt changes.</p>
+      <label for="alternative-system">Alternative system prompt</label>
+      <textarea id="alternative-system" rows="3">You are a concise assistant. Answer in no more than three bullet points.</textarea>
+      <button id="compare">Compare prompts</button>
+      <p id="compare-status" role="status"></p>
+      <div class="comparison">
+        <div class="result-panel"><h3>Prompt A</h3><pre id="answer-a">Original system prompt</pre><p id="usage-a" class="muted"></p></div>
+        <div class="result-panel"><h3>Prompt B</h3><pre id="answer-b">Alternative system prompt</pre><p id="usage-b" class="muted"></p></div>
+      </div>
     </section>
-    <footer>Educational demo · Requests are sent to NanoGPT using your server-side API key.</footer>
+
+    <section class="panel">
+      <h2>3. Evaluate a prompt</h2>
+      <p class="hint">Run the same three questions and check whether each answer contains expected keywords. This simple exercise measures keyword coverage, not factual correctness or overall answer quality.</p>
+      <label for="evaluation-system">System prompt to evaluate</label>
+      <textarea id="evaluation-system" rows="3">You are a beginner-friendly science tutor. Give a short, accurate explanation.</textarea>
+      <button id="evaluate">Run evaluation set</button>
+      <p id="evaluation-status" role="status"></p>
+      <div id="evaluation-results"></div>
+    </section>
+    <footer>Educational demo · Your API key stays on the server. Do not submit secrets or confidential information.</footer>
   </main>
   <script src="/static/app.js"></script>
 </body>
